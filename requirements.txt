@@ -1,0 +1,15 @@
+# Python 3.11 (Windows 11, NVIDIA GPU with CUDA 12.8). Exact versions used for the paper.
+# torch: install the CUDA build first, e.g.  pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1
+tabm==0.0.3
+rtdl_num_embeddings==0.0.12
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.0.6
+joblib==1.6.0
+mne==1.13.2
+mne-icalabel==0.10.0
+python-picard==0.8.2
+psutil==7.2.2
+matplotlib>=3.8      # figures (version not pinned: not used for any reported number)
