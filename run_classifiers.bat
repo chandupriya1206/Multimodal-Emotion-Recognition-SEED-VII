@@ -13,7 +13,6 @@ set MKL_NUM_THREADS=4
 %PY% -u exp_classifiers.py check || %PY% -u verify_against_original.py --import-predictions
 %PY% -u exp_classifiers.py check || goto :fail
 start "classifiers worker 2" /low /min cmd /c "%PY% -u exp_classifiers.py"
-start "classifiers worker 3" /low /min cmd /c "%PY% -u exp_classifiers.py"
 %PY% -u exp_classifiers.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_classifiers.py

@@ -17,8 +17,6 @@ goto waitnorm
 :go
 %PY% -u exp_seeds.py check || goto :fail
 start "seeds worker 2" /low /min cmd /c "%PY% -u exp_seeds.py"
-start "seeds worker 3" /low /min cmd /c "%PY% -u exp_seeds.py"
-start "seeds worker 4" /low /min cmd /c "%PY% -u exp_seeds.py"
 %PY% -u exp_seeds.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_seeds.py

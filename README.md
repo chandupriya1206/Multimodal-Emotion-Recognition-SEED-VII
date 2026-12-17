@@ -1,105 +1,76 @@
-# Cross-subject seven-emotion recognition from EEG and eye movements (SEED-VII)
+# A Framework for Cross-Subject Emotion Recognition from EEG and Eye-Tracking Data
 
-Code for the paper *Cross-Subject Seven-Emotion Recognition from EEG and Eye Movements: Feature Engineering, Late Fusion, and
-Generalisation to Unseen Stimuli* *[authors, journal, DOI - to be filled in]*.
+Research implementation accompanying the manuscript by Chandu Priya Matavalam, Sagila Gangadharan Kutteri and Vinod A.P., prepared for *Electronics*. Manuscript DOI and bibliographic details will be added after publication.
 
-Seven emotions (happiness, surprise, neutral, sadness, disgust, fear, anger), 20 participants, 80 video clips. Every table and figure
-of the paper is produced by one script in this folder (map in section 4).
+The study uses 20 participants, 80 video clips and seven emotion classes in SEED-VII. The pipeline extracts 620 EEG and 32 eye features per four-second window and uses three TabM classifiers with decision-level late fusion. The primary evaluation is leave-one-subject-out (LOSO); the secondary evaluation holds out both participants and 20 clips.
 
-## 1. Data
+## Data access
 
-SEED-VII is available from the BCMI laboratory, Shanghai Jiao Tong University (https://bcmi.sjtu.edu.cn/home/seed/), under its licence;
-it is **not** included here. Set the paths in `config.py` (or the environment variables named there):
+SEED-VII is distributed by BCMI Laboratory, Shanghai Jiao Tong University: https://bcmi.sjtu.edu.cn/home/seed/ . Obtain access directly from the dataset provider and comply with its access conditions. This repository does not distribute raw recordings, supplied feature files, continuous ratings, derived participant feature matrices or saved per-window predictions.
 
-| config name | content |
+Configure `config.py` or its environment variables:
+
+| Variable | Data required |
 |---|---|
-| `RAW_EEG` | raw EEG `.cnt` files (`<participant>_<date>_<session>.cnt`) |
-| `RAW_EYE` | raw eye-tracking `.tsv` exports |
-| `EEG_FEAT`, `EYE_FEAT` | feature `.mat` files supplied with the dataset (window index, supplied DE-LDS and eye features) |
-| `CONT_DIR` | continuous intensity ratings `.mat` |
-| `SAVE_INFO` | trigger csv files (two recordings need them) |
+| `SEED_ROOT` | Dataset root |
+| `SEED_RAW_EEG` | Raw EEG `.cnt` files |
+| `SEED_RAW_EYE` | Raw eye-tracking `.tsv` files |
+| `SEED_EEG_FEAT` | Official EEG feature `.mat` files |
+| `SEED_EYE_FEAT` | Official eye feature `.mat` files |
+| `SEED_CONT` | Continuous intensity rating `.mat` files |
+| `SEED_SAVE_INFO` | Trigger CSV files needed for two recordings |
+| `SEED_LOCS` | Electrode location file (default `channel_62_pos.locs`) |
+| `SEED7_OUT` | Local generated output directory (default `outputs/`) |
 
-`channel_62_pos.locs` (electrode positions) is included. All outputs go to `outputs/` (or the folder in `SEED7_OUT`).
+## Environment and running the experiments
 
-## 2. Install
+Python 3.11; see `requirements.txt` for the reported software versions. Install the CUDA build of PyTorch appropriate to the machine before installing the other requirements. These pinned versions describe the reported environment; a clean-environment installation has not yet been independently verified. A CUDA GPU is recommended. For a quick smoke test, use a separate output directory: reducing the number of epochs or members must not overwrite full-run results.
 
-Python 3.11; exact versions in `requirements.txt` (install the CUDA build of torch first, see the file). A GPU is recommended for training.
+1. Run `run_all.bat` (index, EEG, eye, assembly, LOSO and unseen-clip training, report and checks).
+2. Run `run_experiments.bat` for supplied features, feature ablation, nested tuning, smoothing and other evaluation protocols. See the additional launchers described below.
+3. Run `make_figures_tables.bat` for figures and tables that depend on saved predictions. Run `sd_tables.bat` after all inputs to its report are present.
+4. Run `run_unseen_norm.bat` after the main pipeline. The report can be regenerated using `unseen_norm_report.bat`.
 
-## 3. Run
+The provided batch files are for Windows. On other operating systems, execute their Python commands in the same sequence. Experiments resume from existing local prediction files. Use **at most two training workers when GPU memory is limited**; the updated batch files cap the number of simultaneous training workers at two. Run experiments sequentially. For the auxiliary checks, run `run_importance.bat` → `run_datasize.bat` → `run_importance_eye.bat` → `run_eye_norm.bat`; run `run_eyesess_preview.bat` before `run_seeds.bat`. Training can take several days. `quick_check.bat`, `reproduce_tables.bat` and `verify_against_original.py` compare with original author-only experiment folders and are not needed for a clean reproduction. Their original folder references are retained for author checks.
 
-| file | what it does | time (one GPU) |
+## Map from the current manuscript to scripts
+
+Report filenames emitted by some legacy scripts retain the earlier table numbering; use this map to identify their content rather than their numeric filenames.
+
+| Manuscript | Source | Output or description |
 |---|---|---|
-| `run_all.bat` | main pipeline: steps 0-5 + checks (features, LOSO and unseen-clip models, Table 2) | ~1 day |
-| `run_experiments.bat` | the additional training experiments (Tables 3, 4, 6; Sections 3.2, 3.9) | several days |
-| `make_figures_tables.bat` | every figure and the remaining tables and numbers, from the saved predictions (no training) | ~15 min |
-| `reproduce_tables.bat` | authors only: everything above from the ORIGINAL saved predictions, without training | ~20 min |
-| `run_no_ica.bat` | ablation without ICA: EEG features without the ICA step, EEG and early-fusion models retrained (Section 3.2) | ~half a day |
-| `run_classifiers.bat` | classifier comparison: logistic regression, boosted trees, plain MLP, MLP + embeddings on the same features (Section 3.2) | ~half a day |
-| `run_importance.bat` | feature-group importance by retraining: EEG bands, scalp regions, eye feature types (Section 3.2) | ~1.5 days |
-| `run_seeds.bat` | main LOSO models retrained with two further seed sets: run-to-run variability (Section 3.1) | ~8 h |
-| `run_eye_norm.bat` | eye model with per-session normalisation of the eye features (Section 2.4) | ~40 min |
-| `run_importance_eye.bat` | re-runs the blink, fixation and saccade groups after the corrected naming of the supplied eye features e12-e23 (`config.py`), then Figure 8 / Table S1 | ~1 h |
-| `run_datasize.bat` | control: effect of training on 60 instead of 80 clips, on clips seen in training (Section 3.5) | ~4-5 h |
-| `quick_check.bat` | authors only: steps 0-2 on one recording, compared with the original pipeline | 30-60 min |
+| Table 1 (published work) | Manuscript references | Literature comparison, not generated |
+| Table 2 (eye features) | `step2_eye_features.py`, `config.py` | Definitions, manually formatted |
+| Figure 1 | `fig1_pipeline.py` | Updated method schematic (illustrative; no data required) |
+| Table 3 | `step5_report.py`, `sd_tables.py` | `REPORT.md`, `SD_TABLES.md` |
+| Figure 2 | `fig2_per_participant.py` | Participant window accuracy |
+| Table 4 | `exp_supplied_features.py report`, `sd_tables.py` | `TABLE3_SUPPLIED_FEATURES.md` |
+| Table 5 | `exp_ablation.py report`, `sd_tables.py` | `TABLE4_ABLATION.md` |
+| Figure 3, Table 6 | `fig3_confusion_table5.py`, `sd_tables.py` | Confusion matrices and per-emotion recall |
+| Figure 4 | `fig4_valence_arousal.py` | Illustrative valence/arousal space |
+| Figure 5 | `fig5_seen_vs_unseen.py` | Held-out clips comparison |
+| Table 7 | `extras/exp_unseen_norm.py` (original source); `run_unseen_norm.bat` and `unseen_norm_report.bat` | 60-clip standardisation sensitivity |
+| Table 8 | `exp_protocols.py report`, `sd_tables.py` | `TABLE6_PROTOCOLS.md` |
+| Figures 6–8, Table A1 | `signatures.py` | Scalp/eye signatures and `SIGNATURES.md` |
+| Figures 9 and A1 | `intensity.py` | Intensity and within-clip analyses |
+| Model tuning | `exp_tuning.py report` | `TUNING.md` |
+| ICA ablation | `run_no_ica.bat`, `extras/ica_recall.py` | `NO_ICA.md`, `ICA_RECALL.md` |
+| Feature-group importance | `run_importance.bat`, `run_importance_eye.bat` | `IMPORTANCE.md` |
+| Classifier comparison | `run_classifiers.bat` | `CLASSIFIERS.md` |
+| Data-size control | `run_datasize.bat` | `DATASIZE.md` |
+| Additional sensitivity checks | `run_eye_norm.bat`, `run_eye_nosmooth.bat`, `run_eyesess_preview.bat`, `run_seeds.bat`, `exp_smoothing.py report` | Eye normalisation, smoothing and seed variability |
+| Leakage diagnostics | `checks.py`, `label_shuffle_test.py` | Fold checks and chance-level test |
 
-On Linux or macOS run the Python commands listed in the `.bat` files. Training scripts are resumable and can run in several copies at
-once (lock files). For a quick test: `SEED7_EPOCHS=1`, `SEED7_MEMBERS=2`, `SEED7_RUN=1` (train only participant 1 in `exp_*.py`).
+## Protocol and limitations
 
-## 4. Where each result comes from
+- `splits.py` defines all folds. In each fold, 16 participants train the preliminary model, 3 validation participants select epochs, and 19 train the final model. The held-out participant is excluded from classifier training and validation. In the unseen-clips protocol, the 20 selected clips are also excluded from classifier training and validation.
+- EEG is resampled from 1000 to 500 Hz. ICA is fitted on the 250 Hz branch (1–100 Hz); the analysis branch is 200 Hz (0.1–70 Hz), with ICA applied before feature extraction.
+- Raw eye features use group-mean imputation; the official e12–e23 features are zero-filled at import before standardisation. EEG is z-scored per participant/session and eye features per participant. The main pipeline uses each participant's unlabelled data from all clips (including held-out clips); whole-clip LDS smoothing is offline. The sensitivity analysis re-standardises the existing smoothed features from the 60 seen clips; previously mean-filled values are not recomputed. This is not a fully online evaluation.
+- The code retains the original eye validity logic; the textual validity fallback depends on the pandas dtype. See `step2_eye_features.py`.
+- The unseen-clip protocol is a secondary assessment after development on the SEED-VII benchmark, not an untouched external dataset.
+- Late fusion is the normalised product of the three model probabilities; no fusion weights are fitted. Fixed seeds are used, but GPU results need not be bit-exact. `checks.py` checks prediction row alignment and flags accuracy deviations exceeding one percentage point. Historic prediction files omit some training-provenance metadata; the checks explicitly report this.
+- Statistical analyses use participants as the unit of analysis where specified; paired differences use participant-wise Wilcoxon tests, with Holm correction within planned families and bootstrap confidence intervals where reported.
 
-| Paper | Script | Output (`outputs/results`, `outputs/figures`) |
-|---|---|---|
-| Methods 2.2-2.4: EEG cleaning, 620 EEG + 32 eye features, normalisation, LDS | `step0_index.py` ... `step3_assemble.py` | `cache/X.npy` |
-| Methods 2.5: TabM and training recipe | `tabm_core.py`, `step4_train.py` | `predictions/` |
-| Table 2; Section 3.1 | `step5_report.py`, `analysis_fusion.py` | `REPORT.md`, `FUSION_AND_PARTICIPANTS.md` |
-| Figure 1 (pipeline diagram) | `fig1_pipeline.py` (no data needed) | `fig1_pipeline.png`, `fig1_pipeline.pdf` |
-| Figure 2 | `fig2_per_participant.py` | `fig2_per_participant.png` |
-| Table 3 | `exp_supplied_features.py`, then `exp_supplied_features.py report` | `TABLE3_SUPPLIED_FEATURES.md` |
-| Section 3.2, sensitivity to model settings | `exp_tuning.py` (+ `report`) | `TUNING.md` |
-| Table 4 | `exp_ablation.py` (+ `report`) | `TABLE4_ABLATION.md` |
-| Section 3.5, training-set size control | `exp_datasize.py` (+ `report`), `run_datasize.bat` | `DATASIZE.md` |
-| Section 3.2, importance of bands, regions and eye feature types | `exp_importance.py` (+ `report`), `run_importance.bat` | `IMPORTANCE.md` |
-| Section 3.2, classifier comparison | `exp_classifiers.py` (+ `report`), `run_classifiers.bat` | `CLASSIFIERS.md` |
-| Section 3.2, effect of ICA cleaning | `run_no_ica.bat` (`step1`/`step3` with `SEED7_NO_ICA=1`, then `exp_no_ica.py`) | `NO_ICA.md` |
-| Section 3.2, smoothing order and scope; Section 3.9 | `exp_smoothing.py` (+ `report`) | `SMOOTHING.md` |
-| Section 3.3 (error overlap, fusion rules) | `analysis_fusion.py` | `FUSION_AND_PARTICIPANTS.md` |
-| Figure 3, Table 5, Section 3.4 | `fig3_confusion_table5.py` | `fig3_confusion.png`, `TABLE5_PER_EMOTION.md` |
-| Figure 4 (illustration) | `fig4_valence_arousal.py` | `fig4_valence_arousal.png` |
-| Figure 5, Section 3.5 | `fig5_seen_vs_unseen.py` | `fig5_seen_vs_unseen.png`, `SEEN_VS_UNSEEN.md` |
-| Table 6 | `exp_protocols.py` (+ `report`) | `TABLE6_PROTOCOLS.md` |
-| Figures 6, 7, 8; Table S1; Section 3.7 | `signatures.py` | `fig6_scalp_DE.png`, `fig7_scalp_other.png`, `fig8_eye_heatmap.png`, `SIGNATURES.md` |
-| Figure 9, Figure S1, Section 3.8 (intensity) | `intensity.py` | `fig9_intensity.png`, `figS1_within_clip.png`, `INTENSITY.md` |
-| Section 3.8 (participants, confidence) | `analysis_fusion.py` | `FUSION_AND_PARTICIPANTS.md` |
-| Leakage check by label permutation | `label_shuffle_test.py` | `LABEL_SHUFFLE_TEST.md` |
-| Leakage and reproduction checks | `checks.py` | PASS / FAIL list |
+## Citation and code reuse
 
-Shared code: `config.py` (paths and fixed settings), `splits.py` (fold definitions used by training and checks), `tabm_core.py` (model
-and training), `exp_common.py` (experiment runner, metrics), `ana_common.py` (analysis helpers).
-
-## 5. Protocol details
-
-- **Leave-one-participant-out.** In each fold the test participant is never used for training, validation, feature bins or epoch choice.
-  3 validation participants (fixed rotation, `splits.val_split`) choose the number of epochs (macro-F1, patience 15); the model is then
-  retrained on all 19 participants and the test participant is predicted once. `splits.py` asserts this for every fold, `checks.py`
-  re-checks every saved prediction file, and `label_shuffle_test.py` gives chance-level accuracy with permuted labels.
-- **Unseen clips.** A fixed list of 20 test clips (`config.UNSEEN_CLIPS`) is removed from training and validation in every fold.
-- **Normalisation uses the test participant's own unlabelled data** (z-score per participant x session for EEG, per participant for eye):
-  an offline setting. No labels are involved.
-- **Smoothing is offline**: the whole-clip LDS uses every window of the clip. `exp_smoothing.py` also reports a causal variant.
-- **Late fusion has no fitted parameters**: normalised product of the three models' window probabilities.
-- **Model selection.** Features, model and fusion were chosen during development with LOSO results, whose test sets include every clip.
-  The unseen-clip protocol tests generalisation to new clips *after* this selection; it is not an untouched hold-out set.
-- **Supplied eye features**: only e12-e23 are used; e00-e11 are smoothed over the clip and their light-reflex correction was fitted on
-  all participants; e24-e32 give one value per clip.
-- **Reproducibility.** Seeds are fixed (ICA 0, epoch selection 100 + fold, final model 200 + fold), but GPU training is not bit-exact:
-  a re-run differs from the published numbers by a few tenths of a point. `checks.py` flags differences above 1 point.
-
-## 6. Statistics
-
-Participants are the unit of analysis: mean ± SD (n - 1); 95 % CIs by bootstrap over participants (10,000 resamples, seed 0) or, for
-paired differences in Section 3.1, by the t distribution; paired Wilcoxon signed-rank tests (`scipy.stats.wilcoxon` defaults); Holm
-correction within each family of planned comparisons; Bonferroni over features for the emotion signatures.
-
-## Citation and licence
-
-*[to be filled in]*
+Please cite the manuscript and the original SEED-VII dataset publication. The authors will update bibliographic details after publication. Dataset access is separate from source-code access. A source-code licence is pending author/institution approval; no new licence is asserted by this README. Do not infer permission to redistribute the dataset from this repository.

@@ -18,8 +18,6 @@ goto waitds
 :go
 %PY% -u exp_importance.py check || goto :fail
 start "eye-importance worker 2" /low /min cmd /c "%PY% -u exp_importance.py"
-start "eye-importance worker 3" /low /min cmd /c "%PY% -u exp_importance.py"
-start "eye-importance worker 4" /low /min cmd /c "%PY% -u exp_importance.py"
 %PY% -u exp_importance.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_importance.py

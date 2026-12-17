@@ -18,8 +18,6 @@ goto waitimp
 %PY% -u exp_datasize.py check || %PY% -u verify_against_original.py --import-predictions
 %PY% -u exp_datasize.py check || goto :fail
 start "datasize worker 2" /low /min cmd /c "%PY% -u exp_datasize.py"
-start "datasize worker 3" /low /min cmd /c "%PY% -u exp_datasize.py"
-start "datasize worker 4" /low /min cmd /c "%PY% -u exp_datasize.py"
 %PY% -u exp_datasize.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_datasize.py

@@ -1,0 +1,21 @@
+# Generated data and predictions are local only.
+outputs/
+outputs_*/
+**/cache/
+**/predictions/
+**/logs/
+*.npz
+*.npy
+*.mat
+*.cnt
+*.tsv
+*.pkl
+*.pt
+*.pth
+*.lock
+*.pyc
+__pycache__/
+*.docx
+*.zip
+.env
+.venv/

@@ -19,7 +19,6 @@ set SEED7_NO_ICA=1
 %PY% -u step3_assemble.py || goto :fail
 set SEED7_NO_ICA=
 start "no-ICA worker 2" /low /min cmd /c "%PY% -u exp_no_ica.py"
-start "no-ICA worker 3" /low /min cmd /c "%PY% -u exp_no_ica.py"
 %PY% -u exp_no_ica.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_no_ica.py

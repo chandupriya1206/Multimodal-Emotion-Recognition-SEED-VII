@@ -14,7 +14,6 @@ set MKL_NUM_THREADS=2
 %PY% -u step3_assemble.py || goto :fail
 for %%P in (loso unseen) do (
   start "TabM %%P worker 2" /low /min cmd /c "%PY% -u step4_train.py %%P"
-  start "TabM %%P worker 3" /low /min cmd /c "%PY% -u step4_train.py %%P"
   %PY% -u step4_train.py %%P
   %PY% -u wait_workers.py %%P || goto :fail
 )

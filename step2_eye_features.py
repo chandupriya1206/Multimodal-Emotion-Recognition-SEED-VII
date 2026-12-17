@@ -4,8 +4,9 @@ dynamic programming on their durations (log: logs/step2_eye_segments.txt). Windo
 Features: pupil_mean, pupil_sd, pupil_slope, pupil_rel (vs. the clip's first window), pupil_lr_diff, valid_frac, blink_n, blink_dur,
 gaze_x, gaze_y, gaze_dispersion, gaze_speed, gaze_path, fix_n, fix_dur_mean, fix_dur_max, sacc_n, sacc_amp, fix_spread, eye_dist.
 Matching assumes the eye segment is about 6 s longer than the EEG clip; window 0 starts at the media start.
-The Tobii validity columns are text in these exports, so the numeric validity filter has no effect; invalid samples are those
-with missing or non-positive pupil values (behaviour of the paper's runs, kept for reproducibility).
+Validity columns are first converted to numbers. If the left validity column has object dtype and no numeric values, text labels
+are mapped to 0 (valid) or 4 (otherwise). Pupil values with validity > 1 or non-positive diameter are masked; missing values are also retained.
+This documents the existing implementation, not a change to feature extraction. The text fallback depends on pandas dtype.
 Clips without usable eye data stay NaN here (filled with the participant mean in step 3).
 -> cache/eye_features/<recording>.npz, then cache/eyeraw.npz (N x 20, aligned with cache/index.npz)."""
 import os, re, sys, time, traceback, numpy as np, pandas as pd

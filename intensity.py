@@ -100,7 +100,7 @@ shuf = pd.Series(null.mean(0), index=sorted(bysub)); T = pd.DataFrame(dict(real=
 for nm in T: m, h = ci(T[nm]); md.append(f'S2a {nm}: {m:+.3f} [{m - h:+.3f}, {m + h:+.3f}]')
 md.append(f'S2a participant-clip pairs used: {len(S)}; real vs other clip\'s trace: Wilcoxon p = {wilcoxon(T.real, T.shuffled).pvalue:.2f}')
 S['pmean'] = [pt[int(a_):int(b_)].mean() for a_, b_ in zip(S.a, S.b)]; E_ = S[(S.pmean > .3) & (S.pmean < .7)]                     # unsaturated clips only
-ex = E_.iloc[np.argmin(np.abs(E_.rho - T.real.mean()))]; ex_a, ex_b = int(ex.a), int(ex.b); r = np.arange(ex_a, ex_b); md.append(f'S2b example: participant {int(ex['participant'])}, clip {int(ex['clip'])} ({EMO[y[ex_a]]}), rho {ex.rho:+.3f}')
+ex = E_.iloc[np.argmin(np.abs(E_.rho - T.real.mean()))]; ex_a, ex_b = int(ex.a), int(ex.b); r = np.arange(ex_a, ex_b); md.append(f"S2b example: participant {int(ex['participant'])}, clip {int(ex['clip'])} ({EMO[y[ex_a]]}), rho {ex.rho:+.3f}")
 f = plt.figure(figsize=(7.2, 2.9)); gs = f.add_gridspec(1, 2, wspace=.42, width_ratios=[.85, 2]); a = f.add_subplot(gs[0, 0])
 for i, (nm, vals, colr) in enumerate([('Real\ntrace', T.real, '#0B5FA5'), ("Other clip's\ntrace", T.shuffled, '#BBBBBB'), ('Time\ncontrolled', T.time_controlled, '#6FA3D3')]):
     m, h = ci(vals); a.bar(i, m, .6, yerr=h, color=colr, error_kw=EK); a.text(i, m + h + .008, f'{m:+.3f}', ha='center', fontsize=6.5)

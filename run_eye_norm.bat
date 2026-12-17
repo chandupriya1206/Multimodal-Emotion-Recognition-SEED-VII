@@ -17,8 +17,6 @@ goto waitimp
 :go
 %PY% -u exp_eye_norm.py check || goto :fail
 start "eye-norm worker 2" /low /min cmd /c "%PY% -u exp_eye_norm.py"
-start "eye-norm worker 3" /low /min cmd /c "%PY% -u exp_eye_norm.py"
-start "eye-norm worker 4" /low /min cmd /c "%PY% -u exp_eye_norm.py"
 %PY% -u exp_eye_norm.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_eye_norm.py

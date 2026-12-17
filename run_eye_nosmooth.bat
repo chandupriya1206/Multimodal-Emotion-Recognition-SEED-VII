@@ -11,8 +11,6 @@ set OMP_NUM_THREADS=2
 set MKL_NUM_THREADS=2
 %PY% -u exp_eye_nosmooth.py check || goto :fail
 start "eye-nosmooth worker 2" /low /min cmd /c "%PY% -u exp_eye_nosmooth.py"
-start "eye-nosmooth worker 3" /low /min cmd /c "%PY% -u exp_eye_nosmooth.py"
-start "eye-nosmooth worker 4" /low /min cmd /c "%PY% -u exp_eye_nosmooth.py"
 %PY% -u exp_eye_nosmooth.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_eye_nosmooth.py

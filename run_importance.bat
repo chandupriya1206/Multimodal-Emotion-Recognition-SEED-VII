@@ -13,8 +13,6 @@ set MKL_NUM_THREADS=2
 %PY% -u exp_importance.py check || %PY% -u verify_against_original.py --import-predictions
 %PY% -u exp_importance.py check || goto :fail
 start "importance worker 2" /low /min cmd /c "%PY% -u exp_importance.py"
-start "importance worker 3" /low /min cmd /c "%PY% -u exp_importance.py"
-start "importance worker 4" /low /min cmd /c "%PY% -u exp_importance.py"
 %PY% -u exp_importance.py
 %PY% -u wait_workers.py exp || goto :fail
 %PY% -u exp_importance.py

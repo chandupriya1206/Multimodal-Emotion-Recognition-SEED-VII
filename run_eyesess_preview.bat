@@ -14,8 +14,6 @@ set MKL_NUM_THREADS=2
 set SEED7_OUT=%~dp0outputs_eyesess
 for %%P in (loso unseen) do (
   start "eyesess %%P worker 2" /low /min cmd /c "%PY% -u step4_train.py %%P eeg_eye,eye"
-  start "eyesess %%P worker 3" /low /min cmd /c "%PY% -u step4_train.py %%P eeg_eye,eye"
-  start "eyesess %%P worker 4" /low /min cmd /c "%PY% -u step4_train.py %%P eeg_eye,eye"
   %PY% -u step4_train.py %%P eeg_eye,eye
   %PY% -u wait_workers.py %%P || goto :fail
 )

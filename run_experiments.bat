@@ -8,7 +8,6 @@ if not defined PY set PY=python
 set OMP_NUM_THREADS=2
 for %%E in (exp_supplied_features exp_ablation exp_tuning exp_smoothing exp_protocols) do (
   start "%%E worker 2" /low /min cmd /c "%PY% -u %%E.py"
-  start "%%E worker 3" /low /min cmd /c "%PY% -u %%E.py"
   %PY% -u %%E.py
   %PY% -u wait_workers.py exp || goto :fail
   %PY% -u %%E.py
