@@ -1,0 +1,395 @@
+{
+  "base_commit": "aeb6d88b30edcee286b40054aebd74485074aca1",
+  "files": [
+    {
+      "original": "ana_common.py",
+      "source": "utils/ana_common.py",
+      "git_blob": "0d7cbfc0b48a743863994d15de821c2e8acc5f0d",
+      "sha256": "d7a97d2883d02aac087f93c1c6827749b1741d26122f8b41f89d9992e856f0b6"
+    },
+    {
+      "original": "analysis_fusion.py",
+      "source": "statistical_analysis/analysis_fusion.py",
+      "git_blob": "d13ba996145a9785159d4035a25b00380b586361",
+      "sha256": "b5a347c7e7e2d712dccb071cdb8996d9ae180ed5a4f8d315d59c4073b9aaeaf8"
+    },
+    {
+      "original": "channel_62_pos.locs",
+      "source": "utils/channel_62_pos.locs",
+      "git_blob": "f34212e6508ea16d43d132906a56385bbd0c2fb7",
+      "sha256": "9272ba716ea494ee7072a553894d0a9f589967b25f990463936c9e3d4fb8d4a5"
+    },
+    {
+      "original": "checks.py",
+      "source": "validation/checks.py",
+      "git_blob": "6c8743983b026131b88a5bd60d16e8fe989b91d1",
+      "sha256": "a3a6380cdb9838313a980a0cdeb5498d6e9a56ea61fb13c4cdea82912832c22a"
+    },
+    {
+      "original": "config.py",
+      "source": "config.py",
+      "git_blob": "3854d33bf260d5cd5bf5f3e5fda15aba05a1d174",
+      "sha256": "5799817cf4a4612679f6aadad21a37d961eb1aee6434f100e15b054b891e4860"
+    },
+    {
+      "original": "exp_ablation.py",
+      "source": "experiments/exp_ablation.py",
+      "git_blob": "f57d1752b82f5e26e6d68fd75ae906372a4b2844",
+      "sha256": "2f10646dd297a9af1c77d2b7f31c0c3e64971bc12edd7252eeaa588acf6b88ab"
+    },
+    {
+      "original": "exp_classifiers.py",
+      "source": "experiments/exp_classifiers.py",
+      "git_blob": "b7d0a2624fdaa33133239a82dd2f4ef52edf6090",
+      "sha256": "d7338d8ac186c4d73b412f35eedc7044e2de3446dff48caedfeac7361ff52a18"
+    },
+    {
+      "original": "exp_common.py",
+      "source": "utils/exp_common.py",
+      "git_blob": "1ca7d23dc5ed8ce53a5754832e00f07ae3bb9d3d",
+      "sha256": "9023bcd9d30992d93ee0888319974734879e55720bbe573eab821f4255ea3460"
+    },
+    {
+      "original": "exp_datasize.py",
+      "source": "experiments/exp_datasize.py",
+      "git_blob": "60af070d01176c9cf7a4492299a8a94b9320993a",
+      "sha256": "4ff812d5b0518c4e728a62624cd9b9c18d5fd64985f1aacc1693517db100227a"
+    },
+    {
+      "original": "exp_eye_norm.py",
+      "source": "experiments/exp_eye_norm.py",
+      "git_blob": "084bb5691358e09808ddaf821be210519594df16",
+      "sha256": "32cb89496b277aa2ca3314f41582ad10dd0902d1c8c85db149d34df5c8e7f3b4"
+    },
+    {
+      "original": "exp_eye_nosmooth.py",
+      "source": "experiments/exp_eye_nosmooth.py",
+      "git_blob": "bc60dae17a19687169c6c3182fd7d9a2f9dcdf43",
+      "sha256": "9b208193a1c6afb70047689a4935727e31a6ab4ad11cbd47e092e4f73d47a7b5"
+    },
+    {
+      "original": "exp_importance.py",
+      "source": "experiments/exp_importance.py",
+      "git_blob": "a19642896e2d49fe94296acc81b3ac2fd5b73edd",
+      "sha256": "cdf219cd80ecd038bbc3cc89590a168559014b05d9a951e85c3b58976b6c8ad6"
+    },
+    {
+      "original": "exp_no_ica.py",
+      "source": "experiments/exp_no_ica.py",
+      "git_blob": "bdf5da209a5b0e75b9c407acd4b048088b17053d",
+      "sha256": "c7917b6521e631801786a85155427a51ffc412f056c056b807655f6b994ca582"
+    },
+    {
+      "original": "exp_protocols.py",
+      "source": "experiments/exp_protocols.py",
+      "git_blob": "bee0f51c1e6329fa5a3f29856c6fd6495827f223",
+      "sha256": "da3e4c9fee6a846ab3ba4c9075711da67210c787d4b5248964fc56ca8b4f49e8"
+    },
+    {
+      "original": "exp_seeds.py",
+      "source": "experiments/exp_seeds.py",
+      "git_blob": "ae260045b090646eff1fd5d3f1751098a861be2d",
+      "sha256": "b72b02b43902e7b32b01b17483110d627cf9e806af69496d8fd1966cb4a70cac"
+    },
+    {
+      "original": "exp_smoothing.py",
+      "source": "experiments/exp_smoothing.py",
+      "git_blob": "183839b9cb6452ce22550a748c5adad8213ece30",
+      "sha256": "f54e63bf59bcc7316be41119cd043d5a4eaaac3d2a85e1593b2188675213789d"
+    },
+    {
+      "original": "exp_supplied_features.py",
+      "source": "experiments/exp_supplied_features.py",
+      "git_blob": "a203c8de7aaecef633bb89fc306ad56137ed470c",
+      "sha256": "aa45c959be9be380c850ce539ead817c4e59ae84927d46d0d28916651cd58f12"
+    },
+    {
+      "original": "exp_tuning.py",
+      "source": "experiments/exp_tuning.py",
+      "git_blob": "0e24ce1a20e4a71b281cece69015a69ff4a7c5dd",
+      "sha256": "5cbc14fd3ab59374bb19689f5dcbc1d00976f0db5ffa951a03b46b0cf42f8d27"
+    },
+    {
+      "original": "extras/exp_unseen_norm.py",
+      "source": "experiments/sensitivity/exp_unseen_norm.py",
+      "git_blob": "dd276ec725cfafd330b64e9a51bad2e64df431d6",
+      "sha256": "a79aa35554b5c4d9247965d7bdc7f7b8e6f3ce8d59e2b310b476c72300ab8cc3"
+    },
+    {
+      "original": "extras/ica_recall.py",
+      "source": "statistical_analysis/ica_recall.py",
+      "git_blob": "72331c59124babe2c36283a4e4fc2b3ec58a491a",
+      "sha256": "0bcfd01a52503de87454a6bda86ba0cd3c4e0f85cdf5398829018146ac8c8732"
+    },
+    {
+      "original": "fig1_pipeline.pdf",
+      "source": "figures/assets/fig1_pipeline.pdf",
+      "git_blob": "8abeaab9d03a072b1cc5484b6d26c7d01be0dd50",
+      "sha256": "ae23f3ae5899d00713c8eabe8f31369c0ca5b0f7ae6ecf2fce53cf707c906453"
+    },
+    {
+      "original": "fig1_pipeline.png",
+      "source": "figures/assets/fig1_pipeline.png",
+      "git_blob": "ed48270cde22359611e1d47d441f408a12317033",
+      "sha256": "4b77c1c7fdf1730d6e3efa716313c1e59e9aeb79b381c0000e41355c48e49f79"
+    },
+    {
+      "original": "fig1_pipeline.py",
+      "source": "figures/fig1_pipeline.py",
+      "git_blob": "bd773473418efa348686ccad36b601316758b58f",
+      "sha256": "94a01888e641d02da4b24b367435c6863df21d329ffb5773ee61008a477a1f6f"
+    },
+    {
+      "original": "fig2_per_participant.py",
+      "source": "figures/fig2_per_participant.py",
+      "git_blob": "9324de7478e7f446561faf2927c87569da18f4a7",
+      "sha256": "ad49d6e67eacb4190b59c2a8ba544c22132bd01d0804750277d95f12156950ba"
+    },
+    {
+      "original": "fig3_confusion_table5.py",
+      "source": "figures/fig3_confusion_table5.py",
+      "git_blob": "1c5c35e39e5614780bc8b99ec7510c66f2e7df99",
+      "sha256": "297c4dad890bc1e6d8292450c69fc51eaa3ff6814e3819bc845f9c32b3ab6c14"
+    },
+    {
+      "original": "fig3_output_space.py",
+      "source": "figures/fig3_output_space.py",
+      "git_blob": "ccf59db8ba8701b0e2e43e335d88ac60d6b359f7",
+      "sha256": "fb2fb596eccaa0d9b0f215d870946684a23a7d68056235d3cd9cca4c62bad3a3"
+    },
+    {
+      "original": "fig4_confusion_table5.py",
+      "source": "figures/fig4_confusion_table5.py",
+      "git_blob": "6b9d6de688fcf1958059b0aee2a8bc4eb1145ce0",
+      "sha256": "cf41cbfa35015fe584e3144aa424ba7de8f81d08996efa169be64c92692147c2"
+    },
+    {
+      "original": "fig4_valence_arousal.py",
+      "source": "figures/fig4_valence_arousal.py",
+      "git_blob": "400e9f2628e9596d228aaaf64bb71abef6dd93cb",
+      "sha256": "213ee410b914c58b01080e599ed547f837dc5a345145b0cffb1b917cf9f71e64"
+    },
+    {
+      "original": "fig5_seen_vs_unseen.py",
+      "source": "figures/fig5_seen_vs_unseen.py",
+      "git_blob": "550bcfe7aa21c50f6712bcaa084a504b615e97cd",
+      "sha256": "28b450f104adccb667df8f029ad2c6c13b745f2c9e2f1762d35e0769dbddeec4"
+    },
+    {
+      "original": "fig5_valence_arousal.py",
+      "source": "figures/fig5_valence_arousal.py",
+      "git_blob": "4bcc197ca18e4ddba91d3f61dc18082a83e2b933",
+      "sha256": "9e88ddb750fe8a964c3c2ec94d8f025011bf06750ddf3acf220dd7302fc4d5a3"
+    },
+    {
+      "original": "fig6_seen_vs_unseen.py",
+      "source": "figures/fig6_seen_vs_unseen.py",
+      "git_blob": "3d42e127a1f93f7cc5702b669af0feb5c565eab3",
+      "sha256": "ac9dd605fdfab8eecba17b02cee8ca47a44c20fd86c21465eae4223378f9e15b"
+    },
+    {
+      "original": "intensity.py",
+      "source": "statistical_analysis/intensity.py",
+      "git_blob": "148eb8afabe870ad703414675b1ed2a394865e0b",
+      "sha256": "eb985dbf7c5d4a4928b6b48daef75bcb037896c16fe037873b6b7514cf8e784e"
+    },
+    {
+      "original": "label_shuffle_test.py",
+      "source": "validation/label_shuffle_test.py",
+      "git_blob": "8a0c564872503eb9444c539d457648d20965da3d",
+      "sha256": "5414d21b92baa13aea3fcfb76013f1afdb2a4f3a501eee5ad3622b08f8927fac"
+    },
+    {
+      "original": "make_eyesess.py",
+      "source": "utils/make_eyesess.py",
+      "git_blob": "20cab1a066b60c40d75ac99c7b3ff43174b83ae9",
+      "sha256": "2d0f6ec2dad7221ccb3c0d242f3cdcbd1617e24a982560e674999d0d83ffb799"
+    },
+    {
+      "original": "make_figures_tables.bat",
+      "source": "launchers/make_figures_tables.bat",
+      "git_blob": "3f5e4891c839667797e0f8d3f74945d64a41af3b",
+      "sha256": "0c9835e2d9ad37b152b2f1a9d25e4a16823df2185c09edbe76035987f9282af3"
+    },
+    {
+      "original": "quick_check.bat",
+      "source": "validation/author_checks/quick_check.bat",
+      "git_blob": "b060d291d429648c1732b6935cd675faec5dec10",
+      "sha256": "9f8bc408b2cedc2447f4cc53bc0621d38f1cccce828045b38ca435fb0ad97d2c"
+    },
+    {
+      "original": "reports_only.bat",
+      "source": "launchers/reports_only.bat",
+      "git_blob": "378bf6ef94b806bbbb169548754b867108a1ad36",
+      "sha256": "c75cc083a5170bde1b24128e960140f3cb8c38762bd45c3523eafac36ad309ce"
+    },
+    {
+      "original": "reproduce_tables.bat",
+      "source": "validation/author_checks/reproduce_tables.bat",
+      "git_blob": "d8b402041a6150e630d4260833cd1a11410a31f1",
+      "sha256": "746fade77e77860bc168ea0bdf37ae6b22fbf77eacce6d76e5bf542eaf877fb2"
+    },
+    {
+      "original": "requirements.txt",
+      "source": "requirements.txt",
+      "git_blob": "837d3abb0843f7143bac60dd7353ebc9e3e1ad31",
+      "sha256": "599f446d44449a3b487c363a5d461d307263d211d222acc0bd3a48e116417a2c"
+    },
+    {
+      "original": "run_all.bat",
+      "source": "launchers/run_all.bat",
+      "git_blob": "b3dc12bfe2e275802d5eccb2b987f84c564f6a4d",
+      "sha256": "f6468f4d82716ec7f75a124d68bcea5dc7de8b5fba1157e8c9fb7c7fce1a1dfd"
+    },
+    {
+      "original": "run_classifiers.bat",
+      "source": "launchers/run_classifiers.bat",
+      "git_blob": "644f4fa5e24abda549b28e8056f1715c4fce828b",
+      "sha256": "38c1d0f6ab1b6b0733232f91587e298276cec728e8388dc6bb033802e1244a93"
+    },
+    {
+      "original": "run_datasize.bat",
+      "source": "launchers/run_datasize.bat",
+      "git_blob": "ea31987fc42a6d351f423fc18af2b2708aecf4e5",
+      "sha256": "e83830adb51f75f8a5740bbf79a357f82fbac415e0d1f9024423aa54a133c9eb"
+    },
+    {
+      "original": "run_experiments.bat",
+      "source": "launchers/run_experiments.bat",
+      "git_blob": "b243bb31a94caa4e80fe1cccd82e8f7acf523751",
+      "sha256": "31eba7c429de4db6bdb175ae88681bc9ac9a69f4275d6d1d84c0388aece2202e"
+    },
+    {
+      "original": "run_eye_norm.bat",
+      "source": "launchers/run_eye_norm.bat",
+      "git_blob": "c6d9dc90fb4831309831f7c68ac94c665483ed8e",
+      "sha256": "1bd817bb3df00e0cbe10e2ca9eb3e0a09d5de655f5f5f665b029d86497f464f8"
+    },
+    {
+      "original": "run_eye_nosmooth.bat",
+      "source": "launchers/run_eye_nosmooth.bat",
+      "git_blob": "25b8ac348c4c720496628f440349eabcd49fdabe",
+      "sha256": "44dab636d71d87e21b8c96b76d5f07212b4295c424028253304065aabbfeaacd"
+    },
+    {
+      "original": "run_eyesess_preview.bat",
+      "source": "launchers/run_eyesess_preview.bat",
+      "git_blob": "94a84c20e35b79125183aca81cbe71c834a85db8",
+      "sha256": "deef10956149aca81e6ae51d23788789b81b4e30079f180092192da608b75ed4"
+    },
+    {
+      "original": "run_importance.bat",
+      "source": "launchers/run_importance.bat",
+      "git_blob": "d5a68eed1d14be4d41b61b766b1fc62703a541a2",
+      "sha256": "35f107d042d45f3953c86997cf72f33b9f607855648698418a5a7439adff68f6"
+    },
+    {
+      "original": "run_importance_eye.bat",
+      "source": "launchers/run_importance_eye.bat",
+      "git_blob": "2fd640587579487eb73acf59cfe05093723c2383",
+      "sha256": "bfdb113009adebbebdaf2c4607851ea6fcd91a0f8c53512d8e977ff1585a05d8"
+    },
+    {
+      "original": "run_no_ica.bat",
+      "source": "launchers/run_no_ica.bat",
+      "git_blob": "6965dbad8c9eafd473cbde5807e2146487f537b1",
+      "sha256": "c8984592af42956e570a4c7037d4d4c5510df10f223158b480b79232c104ea1e"
+    },
+    {
+      "original": "run_seeds.bat",
+      "source": "launchers/run_seeds.bat",
+      "git_blob": "c04a305d12d61d5116febdcd1d3077e9f9069c42",
+      "sha256": "f77881f6b19197c3535b3960a0772681a21b2e077fd5b9b426d9b060f0915d5c"
+    },
+    {
+      "original": "run_unseen_norm.bat",
+      "source": "launchers/run_unseen_norm.bat",
+      "git_blob": "3bdbc9520d4d7d0fec76f5ed188df1a60aa127be",
+      "sha256": "f14535ac4e2dc026662b377632491f511edf83717dd8004a80296443f5d46468"
+    },
+    {
+      "original": "sd_tables.bat",
+      "source": "launchers/sd_tables.bat",
+      "git_blob": "d27830319ba7f0a234486bbcd870035ea870b1fb",
+      "sha256": "82fddf9227d5cef37c82a49d6b4c3da98f41be03dce2ded455c5382247828395"
+    },
+    {
+      "original": "sd_tables.py",
+      "source": "statistical_analysis/sd_tables.py",
+      "git_blob": "b99c4c5cb70136f75e1d7f376ffdb922397cfb32",
+      "sha256": "ccd94aa92e31ded877d93d7ee9342e7517c5e89ebd1505d9dfd65caf1a876566"
+    },
+    {
+      "original": "signatures.py",
+      "source": "statistical_analysis/signatures.py",
+      "git_blob": "ba85641af767f7bdf97f23ff14b5f04c68aad9a2",
+      "sha256": "593e4acdbd3154b20bd5f80c57a2c001107929efc2335d3fbae3143f45acb7f9"
+    },
+    {
+      "original": "splits.py",
+      "source": "utils/splits.py",
+      "git_blob": "3a0b17e295f1569e4c147451d90a3c3b4f28f57b",
+      "sha256": "45a836d776c24c292edbd88fe2931c63b69220888e5fc0880380067a7cb98e18"
+    },
+    {
+      "original": "step0_index.py",
+      "source": "pipeline/step0_index.py",
+      "git_blob": "ff1e18b514164ce81bad868924550227a40e874b",
+      "sha256": "6f9963cfd57eb803d03e7bd6a25432c8032aa668927cbd2acfbf395d29be7d28"
+    },
+    {
+      "original": "step1_eeg_features.py",
+      "source": "pipeline/step1_eeg_features.py",
+      "git_blob": "02f2e786f57bdf5c54cc5819f3cc5b46bb52ae67",
+      "sha256": "2edd41a887cef2c51abef20b70cbbd0f8d31660fe8a4361eb3a8475fe05d874f"
+    },
+    {
+      "original": "step2_eye_features.py",
+      "source": "pipeline/step2_eye_features.py",
+      "git_blob": "7f109cfe8e5edd6e72f1e7939316716f0fe2d004",
+      "sha256": "de3bb2438a0878830ea5145e1e96d19fa2f5ea8044a7b41e599435da6f3bad54"
+    },
+    {
+      "original": "step3_assemble.py",
+      "source": "pipeline/step3_assemble.py",
+      "git_blob": "b3e4c933cf7156e52cdebf3d40701d0510602dd7",
+      "sha256": "70de09552826d79603a1bf0fe8a3e42ccf64badf1c57bea84f4ffa7654c98e9a"
+    },
+    {
+      "original": "step4_train.py",
+      "source": "pipeline/step4_train.py",
+      "git_blob": "73051803fd836660eb1b731fc8a107f2772bb3e5",
+      "sha256": "d0d0fbf085ee8de996f1eb0f51917669d609d1d7373f152efc47688fc331c20d"
+    },
+    {
+      "original": "step5_report.py",
+      "source": "pipeline/step5_report.py",
+      "git_blob": "fef617b7038e39890f02c25b8ee302f31675064f",
+      "sha256": "49f9893512e62f11a64f6f397f2a720e4a46a04830486001f5362d874431ef44"
+    },
+    {
+      "original": "tabm_core.py",
+      "source": "utils/tabm_core.py",
+      "git_blob": "5d840ccfd40d00ebc2f33a668ca0ffa57b6eeed5",
+      "sha256": "e5011aba599e960179df08fe1c55ca4c0e6feaa2f20edf32e5b00e42ca7fbc84"
+    },
+    {
+      "original": "unseen_norm_report.bat",
+      "source": "launchers/unseen_norm_report.bat",
+      "git_blob": "3648f13abb1fa84a02c38f0b4babbd8c9d1572b7",
+      "sha256": "ce188be5419d4ee9e6f463b3a4fec86595d3332c1c5e43323d72e1e691bc001f"
+    },
+    {
+      "original": "verify_against_original.py",
+      "source": "validation/verify_against_original.py",
+      "git_blob": "bc5579c854148f359d0e460a1156aa678f89345c",
+      "sha256": "93c0510588ee2daa9775c2652023601ae2bac708a29591e9eea4794c50d6ef10"
+    },
+    {
+      "original": "wait_workers.py",
+      "source": "utils/wait_workers.py",
+      "git_blob": "6dfbf2a1c16ef47ac2e08654d1aa672704c2f6d3",
+      "sha256": "5ce11ebb27e7978e7d241015cd16f1b0c1a149b527c86b557baacf8ecbe99322"
+    }
+  ]
+}

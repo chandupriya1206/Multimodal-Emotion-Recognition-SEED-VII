@@ -19,3 +19,6 @@ __pycache__/
 *.zip
 .env
 .venv/
+
+# Generated flat execution workspace; includes all local data/results.
+/work/
