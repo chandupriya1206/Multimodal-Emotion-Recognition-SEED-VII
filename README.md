@@ -96,3 +96,7 @@ Report filenames emitted by some legacy scripts retain the earlier table numberi
 ## Citation and code reuse
 
 Please cite the manuscript and the original SEED-VII dataset publication. The authors will update bibliographic details after publication. Dataset access is separate from source-code access. A source-code licence is pending author/institution approval; no new licence is asserted by this README. Do not infer permission to redistribute the dataset from this repository.
+
+## License
+The source code is licensed under the MIT License. The SEED-VII dataset remains subject to its original access and usage conditions.
+
